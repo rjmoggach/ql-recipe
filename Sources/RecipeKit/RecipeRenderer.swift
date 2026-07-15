@@ -20,7 +20,6 @@ public enum RecipeRenderer {
         "result_url", "identity_ref", "identity_ref_url", "ref", "derived_from",
         "lineage", "context_versions", "cost", "cost_estimate",
         "submitted_at", "rendered_at", "last_status", "last_polled_at",
-        "base_id", "status_url", "response_url",
     ]
     private static let consumedInputKeys: Set<String> = [
         "prompt", "model", "aspect_ratio", "format", "seed", "references",
@@ -147,6 +146,7 @@ public enum RecipeRenderer {
         if let pipeline = r.string("pipeline") { rows.append(row("Pipeline", escape(pipeline))) }
         if let provider = r.string("provider") { rows.append(row("Provider", escape(provider))) }
         if let backend = r.string("backend") { rows.append(row("Backend", escape(backend))) }
+        if let v = r.string("version") { rows.append(row("Version", escape(v))) }
         return rows
     }
 

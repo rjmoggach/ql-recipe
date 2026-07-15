@@ -72,6 +72,14 @@ final class RecipeRendererTests: XCTestCase {
         XCTAssertTrue(html.contains("No prompt recorded"))
     }
 
+    func testInFlightOperationalKeysSurface() {
+        let html = RecipeRenderer.renderHTML(
+            recipeText: #"{"status":"in_flight","base_id":"fal-ai/model","status_url":"https://queue.fal.run/s","response_url":"https://queue.fal.run/r"}"#, title: "t")
+        XCTAssertTrue(html.contains("fal-ai/model"))
+        XCTAssertTrue(html.contains("https://queue.fal.run/s"))
+        XCTAssertTrue(html.contains("https://queue.fal.run/r"))
+    }
+
     func testEscapesHTMLInValues() {
         let html = RecipeRenderer.renderHTML(
             recipeText: #"{"input":{"prompt":"<script>alert(1)</script>"}}"#, title: "t")
