@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import AppKit
 import WebKit
 import RecipeKit
 
@@ -69,19 +70,38 @@ struct ContentView: View {
     }
 }
 
-/// Minimal JS-less web view for the live preview.
+/// Minimal JS-less web view for the live preview. Link clicks open in the
+/// default browser rather than navigating the preview.
 struct WebPreview: NSViewRepresentable {
     let html: String
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
 
     func makeNSView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
         configuration.preferences.javaScriptEnabled = false
         let view = WKWebView(frame: .zero, configuration: configuration)
+        view.navigationDelegate = context.coordinator
         view.setValue(false, forKey: "drawsBackground")
         return view
     }
 
     func updateNSView(_ view: WKWebView, context: Context) {
         view.loadHTMLString(html, baseURL: nil)
+    }
+
+    final class Coordinator: NSObject, WKNavigationDelegate {
+        func webView(_ webView: WKWebView,
+                     decidePolicyFor navigationAction: WKNavigationAction,
+                     decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+            if navigationAction.navigationType == .linkActivated {
+                if let url = navigationAction.request.url {
+                    NSWorkspace.shared.open(url)
+                }
+                decisionHandler(.cancel)
+                return
+            }
+            decisionHandler(.allow)
+        }
     }
 }

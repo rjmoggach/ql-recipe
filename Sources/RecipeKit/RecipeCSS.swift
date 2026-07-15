@@ -13,6 +13,7 @@ enum RecipeCSS {
       --pending: #9a6b00; --pending-bg: #fbf0d7;
       --failed: #b3261e; --failed-bg: #fbe3e1;
       --neutral: #5c5852; --neutral-bg: #ecebe8;
+      --link: #1d4ed8;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -22,6 +23,7 @@ enum RecipeCSS {
         --pending: #e8b64c; --pending-bg: #3a2f16;
         --failed: #f2867e; --failed-bg: #42221f;
         --neutral: #b5b0a8; --neutral-bg: #33312c;
+        --link: #8ab4f8;
       }
     }
     * { box-sizing: border-box; }
@@ -81,6 +83,12 @@ enum RecipeCSS {
       font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px;
       background: var(--code); padding: 1px 5px; border-radius: 4px;
     }
+    a.url { text-decoration: none; }
+    a.url code {
+      color: var(--link); background: transparent; padding-left: 0;
+      text-decoration: underline; text-underline-offset: 2px;
+    }
+    a.url:hover code { background: var(--code); }
     dd .list { display: flex; flex-direction: column; gap: 3px; }
     ol.lineage { margin: 0; padding: 0 0 0 2px; list-style: none; counter-reset: hop; }
     ol.lineage li {

@@ -82,6 +82,21 @@ final class PreviewViewController: NSViewController, QLPreviewingController {
 }
 
 extension PreviewViewController: WKNavigationDelegate {
+    // Recipe URLs render as anchors: hand clicks to the default browser and
+    // never let the preview itself navigate away.
+    func webView(_ webView: WKWebView,
+                 decidePolicyFor navigationAction: WKNavigationAction,
+                 decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+        if navigationAction.navigationType == .linkActivated {
+            if let url = navigationAction.request.url {
+                NSWorkspace.shared.open(url)
+            }
+            decisionHandler(.cancel)
+            return
+        }
+        decisionHandler(.allow)
+    }
+
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         handler?(nil)
         handler = nil

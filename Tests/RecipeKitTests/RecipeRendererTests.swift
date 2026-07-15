@@ -97,4 +97,43 @@ final class RecipeRendererTests: XCTestCase {
         let html = RecipeRenderer.renderHTML(recipeText: "{}", title: "t")
         XCTAssertTrue(html.contains("prefers-color-scheme: dark"))
     }
+
+    func testTypeMismatchedFieldsSurfaceInOtherFields() {
+        let html = RecipeRenderer.renderHTML(
+            recipeText: #"{"lineage":"oops","note":{"a":1},"status":123,"input":"raw-input"}"#, title: "t")
+        XCTAssertTrue(html.contains("oops"))
+        XCTAssertTrue(html.contains("raw-input"))
+        XCTAssertTrue(html.contains("status"))   // key surfaces even though badge can't render 123
+        XCTAssertTrue(html.contains("123"))
+        XCTAssertTrue(html.contains("note"))
+    }
+
+    func testMixedTypeLineageSurfacesRawInsteadOfPartialTrail() {
+        let html = RecipeRenderer.renderHTML(
+            recipeText: #"{"lineage":[{"endpoint":"e1"},"stray-string"]}"#, title: "t")
+        XCTAssertTrue(html.contains("stray-string"))   // nothing dropped
+    }
+
+    func testHTTPURLsAreClickableLinks() {
+        let html = RecipeRenderer.renderHTML(
+            recipeText: #"{"result_url":"https://fal.media/out.png","identity_ref":["genai/assets/ref.png"]}"#,
+            title: "t")
+        XCTAssertTrue(html.contains(#"<a class="url" href="https://fal.media/out.png">"#))
+        XCTAssertFalse(html.contains(#"href="genai/assets/ref.png""#))   // local paths stay plain code
+    }
+
+    func testNonHTTPSchemesAreNotLinkified() {
+        let html = RecipeRenderer.renderHTML(
+            recipeText: #"{"result_url":"javascript:alert(1)"}"#, title: "t")
+        XCTAssertFalse(html.contains("<a "))
+        XCTAssertTrue(html.contains("javascript:alert(1)"))   // still shown, just inert
+    }
+
+    func testLineageAndOtherFieldURLsAreClickable() {
+        let html = RecipeRenderer.renderHTML(
+            recipeText: #"{"lineage":[{"result_url":"https://fal.media/a.png"}],"status_url":"https://queue.fal.run/s"}"#,
+            title: "t")
+        XCTAssertTrue(html.contains(#"href="https://fal.media/a.png""#))
+        XCTAssertTrue(html.contains(#"href="https://queue.fal.run/s""#))
+    }
 }
