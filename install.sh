@@ -3,8 +3,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-SRC="dist/QLRecipe.app"
-[ -d "$SRC" ] || SRC="build/manual/QLRecipe.app"
+# Prefer a fresh local build over the committed dist copy.
+SRC="build/manual/QLRecipe.app"
+[ -d "$SRC" ] || SRC="dist/QLRecipe.app"
 [ -d "$SRC" ] || { echo "No built app found. Run ./build_manual.sh first."; exit 1; }
 
 DEST="/Applications/QLRecipe.app"

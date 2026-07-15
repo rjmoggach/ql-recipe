@@ -15,19 +15,19 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			E2jwqBpNw//CknTe70Naqp0+jKE=
+			Ahd84cwsBF783LztRo6IeSM0vVU=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"1368f0a81a4dc3ffc29274deef435aaa9d3e8ca1"</string>
+			<string>cdhash H"02177ce1cc2c045efcdcbced468e88792334bd55"</string>
 		</dict>
 		<key>PlugIns/QLRecipeExtension.appex</key>
 		<dict>
 			<key>cdhash</key>
 			<data>
-			6Mq1YZMMJ/c6CPOmzezCsgjWoN4=
+			VIx4nx6NabHYFXo0S3R3dvQe7AI=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"e8cab561930c27f73a08f3a6cdecc2b208d6a0de"</string>
+			<string>cdhash H"548c789f1e8d69b1d8157a344b747776f41eec02"</string>
 		</dict>
 		<key>Resources/sample.recipe</key>
 		<dict>
